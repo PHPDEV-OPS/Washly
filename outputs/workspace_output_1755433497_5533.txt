@@ -1,0 +1,12 @@
+total 16
+drwxr-xr-x 7 root root  141 Aug 17 12:19 .
+drwxr-xr-x 5 root root  185 Aug 17 12:23 ..
+-rw-r--r-- 1 root root  225 Aug 17 12:19 .formatter.exs
+-rw-r--r-- 1 root root  867 Aug 17 12:19 .gitignore
+-rw-r--r-- 1 root root  653 Aug 17 12:19 README.md
+drwxr-xr-x 5 root root   67 Aug 17 12:19 assets
+drwxr-xr-x 2 root root   90 Aug 17 12:19 config
+drwxr-xr-x 4 root root  108 Aug 17 12:19 lib
+-rw-r--r-- 1 root root 2322 Aug 17 12:19 mix.exs
+drwxr-xr-x 5 root root   47 Aug 17 12:19 priv
+drwxr-xr-x 4 root root   70 Aug 17 12:19 test

@@ -1,0 +1,59 @@
+<div class="flex flex-wrap justify-between gap-3 p-4">
+  <p class="text-white tracking-light text-[32px] font-bold leading-tight min-w-72">New Vehicle</p>
+</div>
+
+<div class="px-4 py-3">
+  <div class="bg-[#181d35] rounded-xl p-6 border border-[#2f396a]">
+    <form class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-[#8e99cc] mb-2">Customer</label>
+        <select class="w-full rounded-xl bg-[#21284a] border border-[#2f396a] text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#607afb]">
+          <option>Select a customer</option>
+        </select>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-[#8e99cc] mb-2">Make</label>
+          <input type="text" class="w-full rounded-xl bg-[#21284a] border border-[#2f396a] text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#607afb]" placeholder="Toyota">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-[#8e99cc] mb-2">Model</label>
+          <input type="text" class="w-full rounded-xl bg-[#21284a] border border-[#2f396a] text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#607afb]" placeholder="Camry">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-[#8e99cc] mb-2">Year</label>
+          <input type="number" class="w-full rounded-xl bg-[#21284a] border border-[#2f396a] text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#607afb]" placeholder="2020">
+        </div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-[#8e99cc] mb-2">License Plate</label>
+          <input type="text" class="w-full rounded-xl bg-[#21284a] border border-[#2f396a] text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#607afb]" placeholder="ABC-123">
+        </div>
+        
+        <div>
+          <label class="block text-sm font-medium text-[#8e99cc] mb-2">Color</label>
+          <input type="text" class="w-full rounded-xl bg-[#21284a] border border-[#2f396a] text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#607afb]" placeholder="Blue">
+        </div>
+      </div>
+      
+      <div>
+        <label class="block text-sm font-medium text-[#8e99cc] mb-2">Notes</label>
+        <textarea rows="3" class="w-full rounded-xl bg-[#21284a] border border-[#2f396a] text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#607afb]" placeholder="Any special notes about this vehicle..."></textarea>
+      </div>
+      
+      <div class="flex justify-end space-x-3">
+        <.link navigate={~p"/vehicles"} class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-[#21284a] text-white text-sm font-medium leading-normal">
+          Cancel
+        </.link>
+        <button type="submit" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-[#607afb] text-white text-sm font-medium leading-normal">
+          Create Vehicle
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

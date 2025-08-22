@@ -1,0 +1,10 @@
+total 28
+drwxr-xr-x 5 root root  185 Aug 17 12:23 .
+drwxr-xr-x 1 root root  112 Aug 17 12:20 ..
+drwxr-xr-x 2 root root    6 Aug 17 12:21 car_wash_app
+drwxr-xr-x 7 root root  141 Aug 17 12:19 car_wash_sales
+-rwxr-xr-x 1 root root   72 Aug 17 12:23 create_phoenix_project.sh
+-rw-r--r-- 1 root root 6288 Oct 22  2019 erlang-solutions_2.0_all.deb
+-rw-r--r-- 1 root root 6288 Oct 22  2019 erlang-solutions_2.0_all.deb.1
+drwxr-xr-x 2 root root 4096 Aug 17 12:24 outputs
+-rw-r--r-- 1 root root  820 Aug 17 12:14 todo.md

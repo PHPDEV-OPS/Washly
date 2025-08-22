@@ -1,0 +1,71 @@
+<div class="flex flex-wrap justify-between gap-3 p-4">
+  <p class="text-white tracking-light text-[32px] font-bold leading-tight min-w-72">Welcome to Washly</p>
+  <.link navigate={~p"/"} class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-8 px-4 bg-[#21284a] text-white text-sm font-medium leading-normal">
+    <span class="truncate">Go to Dashboard</span>
+  </.link>
+</div>
+
+<div class="px-4 py-3">
+  <div class="bg-[#181d35] rounded-xl border border-[#2f396a] p-6 text-center">
+    <div class="mx-auto max-w-2xl">
+      <div class="flex justify-center mb-6">
+        <div class="bg-[#607afb] rounded-full p-4">
+          <svg xmlns="http://www.w3.org/2000/svg" width="48px" height="48px" fill="white" viewBox="0 0 256 256">
+            <path d="M240,112H229.2L201.42,49.5A16,16,0,0,0,186.8,40H69.2a16,16,0,0,0-14.62,9.5L26.8,112H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16V192h96v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V128h8a8,8,0,0,0,0-16ZM80,160H64a8,8,0,0,1,0-16H80a8,8,0,0,1,0,16Zm96,0a8,8,0,0,1,0-16h16a8,8,0,0,1,0,16Z"></path>
+          </svg>
+        </div>
+      </div>
+      
+      <h1 class="text-white text-4xl font-bold mb-4">Car Wash Management System</h1>
+      <p class="text-[#8e99cc] text-lg mb-8">
+        Manage your car wash business with ease. Track customers, vehicles, services, and sales all in one place.
+      </p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <.link navigate={~p"/customers"} class="bg-[#21284a] rounded-xl p-4 hover:bg-[#2f396a] transition-colors">
+          <div class="flex items-center gap-3 mb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256" class="text-[#607afb]">
+              <path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"></path>
+            </svg>
+            <h3 class="text-white font-medium">Customers</h3>
+          </div>
+          <p class="text-[#8e99cc] text-sm">Manage customer information and history</p>
+        </.link>
+        
+        <.link navigate={~p"/vehicles"} class="bg-[#21284a] rounded-xl p-4 hover:bg-[#2f396a] transition-colors">
+          <div class="flex items-center gap-3 mb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256" class="text-[#607afb]">
+              <path d="M240,112H229.2L201.42,49.5A16,16,0,0,0,186.8,40H69.2a16,16,0,0,0-14.62,9.5L26.8,112H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16V192h96v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V128h8a8,8,0,0,0,0-16ZM80,160H64a8,8,0,0,1,0-16H80a8,8,0,0,1,0,16Zm96,0a8,8,0,0,1,0-16h16a8,8,0,0,1,0,16Z"></path>
+            </svg>
+            <h3 class="text-white font-medium">Vehicles</h3>
+          </div>
+          <p class="text-[#8e99cc] text-sm">Track customer vehicles and service history</p>
+        </.link>
+        
+        <.link navigate={~p"/services"} class="bg-[#21284a] rounded-xl p-4 hover:bg-[#2f396a] transition-colors">
+          <div class="flex items-center gap-3 mb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256" class="text-[#607afb]">
+              <path d="M240,112H229.2L201.42,49.5A16,16,0,0,0,186.8,40H69.2a16,16,0,0,0-14.62,9.5L26.8,112H16a8,8,0,0,0,0,16h8v80a16,16,0,0,0,16,16H64a16,16,0,0,0,16-16V192h96v16a16,16,0,0,0,16,16h24a16,16,0,0,0,16-16V128h8a8,8,0,0,0,0-16ZM80,160H64a8,8,0,0,1,0-16H80a8,8,0,0,1,0,16Zm96,0a8,8,0,0,1,0-16h16a8,8,0,0,1,0,16Z"></path>
+            </svg>
+            <h3 class="text-white font-medium">Services</h3>
+          </div>
+          <p class="text-[#8e99cc] text-sm">Manage available services and pricing</p>
+        </.link>
+        
+        <.link navigate={~p"/sales"} class="bg-[#21284a] rounded-xl p-4 hover:bg-[#2f396a] transition-colors">
+          <div class="flex items-center gap-3 mb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256" class="text-[#607afb]">
+              <path d="M216,40H40A16,16,0,0,0,24,56V208a8,8,0,0,0,11.58,7.16L64,200.94l28.42,14.22a8,8,0,0,0,7.16,0L128,200.94l28.42,14.22a8,8,0,0,0,7.16,0L192,200.94l28.42,14.22A8,8,0,0,0,232,208V56A16,16,0,0,0,216,40ZM216,193.06l-20.42-10.22a8,8,0,0,0-7.16,0L160,197.06l-28.42-14.22a8,8,0,0,0-7.16,0L96,197.06,67.58,182.84a8,8,0,0,0-7.16,0L40,193.06V56H216ZM176,112a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,112Zm0,32a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h80A8,8,0,0,1,176,144Z"></path>
+            </svg>
+            <h3 class="text-white font-medium">Sales</h3>
+          </div>
+          <p class="text-[#8e99cc] text-sm">Record and track sales transactions</p>
+        </.link>
+      </div>
+      
+      <.link navigate={~p"/"} class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-6 bg-[#607afb] text-white text-base font-medium leading-normal mx-auto">
+        Get Started
+      </.link>
+    </div>
+  </div>
+</div>

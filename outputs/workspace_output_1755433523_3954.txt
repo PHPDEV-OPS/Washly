@@ -1,0 +1,16 @@
+==> file_system
+Compiling 7 files (.ex)
+Generated file_system app
+==> decimal
+Compiling 4 files (.ex)
+Generated decimal app
+==> mime
+Compiling 1 file (.ex)
+Generated mime app
+==> nimble_options
+Compiling 3 files (.ex)
+Generated nimble_options app
+==> car_wash_sales
+Could not find "rebar3", which is needed to build dependency :telemetry
+I can install a local copy which is just used by Mix
+Shall I install rebar3? (if running non-interactively, use "mix local.rebar --force") [Yn] 

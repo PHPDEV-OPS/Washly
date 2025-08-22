@@ -1,0 +1,109 @@
+<div class="flex flex-wrap justify-between gap-3 p-4">
+  <p class="text-white tracking-light text-[32px] font-bold leading-tight min-w-72">Reports</p>
+</div>
+
+<div class="px-4 py-3">
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
+    <!-- Sales Report Card -->
+    <div class="bg-[#181d35] overflow-hidden rounded-xl border border-[#2f396a]">
+      <div class="p-5">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-[#607afb] rounded-md p-3">
+            <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div class="ml-5 w-0 flex-1">
+            <dl>
+              <dt class="text-lg font-medium text-white">Sales Report</dt>
+              <dd class="mt-1 text-sm text-[#8e99cc]">
+                View detailed sales reports with filters by date range, customer, and vehicle.
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div class="bg-[#21284a] px-5 py-3">
+        <div class="text-sm">
+          <.link navigate={~p"/reports/sales"} class="font-medium text-[#607afb] hover:text-white">View report</.link>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Report Card -->
+    <div class="bg-[#181d35] overflow-hidden rounded-xl border border-[#2f396a]">
+      <div class="p-5">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-[#607afb] rounded-md p-3">
+            <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <div class="ml-5 w-0 flex-1">
+            <dl>
+              <dt class="text-lg font-medium text-white">Customer Report</dt>
+              <dd class="mt-1 text-sm text-[#8e99cc]">
+                View customer statistics, including customer count, vehicles per customer, and more.
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div class="bg-[#21284a] px-5 py-3">
+        <div class="text-sm">
+          <.link navigate={~p"/reports/customers"} class="font-medium text-[#607afb] hover:text-white">View report</.link>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Report Card -->
+    <div class="bg-[#181d35] overflow-hidden rounded-xl border border-[#2f396a]">
+      <div class="p-5">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-[#607afb] rounded-md p-3">
+            <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+          <div class="ml-5 w-0 flex-1">
+            <dl>
+              <dt class="text-lg font-medium text-white">Services Report</dt>
+              <dd class="mt-1 text-sm text-[#8e99cc]">
+                View service statistics, including active services, pricing, and popularity.
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div class="bg-[#21284a] px-5 py-3">
+        <div class="text-sm">
+          <.link navigate={~p"/reports/services"} class="font-medium text-[#607afb] hover:text-white">View report</.link>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6 bg-[#181d35] rounded-xl border border-[#2f396a] p-6">
+    <h2 class="text-lg font-medium text-white mb-4">Custom Report</h2>
+    <p class="mb-4 text-[#8e99cc]">Generate a custom report by selecting the date range and filters below.</p>
+    
+    <form action="/reports/sales" method="get" class="space-y-4">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label for="start_date" class="block text-sm font-medium text-[#8e99cc] mb-2">Start Date</label>
+          <input type="date" name="start_date" id="start_date" class="w-full rounded-xl bg-[#21284a] border border-[#2f396a] text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#607afb]" />
+        </div>
+        <div>
+          <label for="end_date" class="block text-sm font-medium text-[#8e99cc] mb-2">End Date</label>
+          <input type="date" name="end_date" id="end_date" class="w-full rounded-xl bg-[#21284a] border border-[#2f396a] text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#607afb]" />
+        </div>
+      </div>
+      
+      <div class="flex justify-end">
+        <button type="submit" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-[#607afb] text-white text-sm font-medium leading-normal">
+          Generate Report
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

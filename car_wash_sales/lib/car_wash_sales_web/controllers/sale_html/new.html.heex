@@ -1,0 +1,50 @@
+<div class="flex flex-wrap justify-between gap-3 p-4">
+  <p class="text-white tracking-light text-[32px] font-bold leading-tight min-w-72">New Sale</p>
+</div>
+
+<div class="px-4 py-3">
+  <div class="bg-[#181d35] rounded-xl p-6 border border-[#2f396a]">
+    <form class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-[#8e99cc] mb-2">Customer</label>
+        <select class="w-full rounded-xl bg-[#21284a] border border-[#2f396a] text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#607afb]">
+          <option>Select a customer</option>
+        </select>
+      </div>
+      
+      <div>
+        <label class="block text-sm font-medium text-[#8e99cc] mb-2">Vehicle</label>
+        <select class="w-full rounded-xl bg-[#21284a] border border-[#2f396a] text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#607afb]">
+          <option>Select a vehicle</option>
+        </select>
+      </div>
+      
+      <div>
+        <label class="block text-sm font-medium text-[#8e99cc] mb-2">Services</label>
+        <div class="mt-2 space-y-2">
+          <label class="flex items-center">
+            <input type="checkbox" class="rounded border-[#2f396a] bg-[#21284a] text-[#607afb] focus:ring-[#607afb]">
+            <span class="ml-3 text-white">Basic Wash - $15.00</span>
+          </label>
+          <label class="flex items-center">
+            <input type="checkbox" class="rounded border-[#2f396a] bg-[#21284a] text-[#607afb] focus:ring-[#607afb]">
+            <span class="ml-3 text-white">Deluxe Wash - $25.00</span>
+          </label>
+          <label class="flex items-center">
+            <input type="checkbox" class="rounded border-[#2f396a] bg-[#21284a] text-[#607afb] focus:ring-[#607afb]">
+            <span class="ml-3 text-white">Premium Wash - $35.00</span>
+          </label>
+        </div>
+      </div>
+      
+      <div class="flex justify-end space-x-3">
+        <.link navigate={~p"/sales"} class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-[#21284a] text-white text-sm font-medium leading-normal">
+          Cancel
+        </.link>
+        <button type="submit" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-[#607afb] text-white text-sm font-medium leading-normal">
+          Create Sale
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

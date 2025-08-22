@@ -1,0 +1,211 @@
+<div class="flex flex-wrap justify-between gap-3 p-4">
+  <p class="text-white tracking-light text-[32px] font-bold leading-tight min-w-72">Sales Report</p>
+  <.link navigate={~p"/reports"} class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-8 px-4 bg-[#21284a] text-white text-sm font-medium leading-normal">
+    <span class="truncate">Back to Reports</span>
+  </.link>
+</div>
+
+<div class="px-4 py-3">
+  <div class="bg-[#181d35] rounded-xl border border-[#2f396a] p-6 mb-6">
+    <h2 class="text-lg font-medium text-white mb-4">Report Filters</h2>
+    <form action="/reports/sales" method="get" class="space-y-4">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div>
+          <label for="start_date" class="block text-sm font-medium text-[#8e99cc] mb-2">Start Date</label>
+          <input type="date" name="start_date" id="start_date" value={Date.to_iso8601(@start_date)} class="w-full rounded-xl bg-[#21284a] border border-[#2f396a] text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#607afb]" />
+        </div>
+        <div>
+          <label for="end_date" class="block text-sm font-medium text-[#8e99cc] mb-2">End Date</label>
+          <input type="date" name="end_date" id="end_date" value={Date.to_iso8601(@end_date)} class="w-full rounded-xl bg-[#21284a] border border-[#2f396a] text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#607afb]" />
+        </div>
+      </div>
+      
+      <div class="flex justify-end">
+        <button type="submit" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-[#607afb] text-white text-sm font-medium leading-normal">
+          Update Report
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 mb-6">
+    <!-- Total Sales Card -->
+    <div class="bg-[#181d35] overflow-hidden rounded-xl border border-[#2f396a]">
+      <div class="p-5">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-[#607afb] rounded-md p-3">
+            <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div class="ml-5 w-0 flex-1">
+            <dl>
+              <dt class="text-sm font-medium text-[#8e99cc] truncate">Total Sales</dt>
+              <dd class="flex items-baseline">
+                <div class="text-2xl font-semibold text-white">$<%= @sales_stats.total_sales || "0.00" %></div>
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sales Count Card -->
+    <div class="bg-[#181d35] overflow-hidden rounded-xl border border-[#2f396a]">
+      <div class="p-5">
+        <div class="flex items-center">
+          <div class="flex-shrink-0 bg-[#607afb] rounded-md p-3">
+            <svg class="h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div class="ml-5 w-0 flex-1">
+            <dl>
+              <dt class="text-sm font-medium text-[#8e99cc] truncate">Number of Sales</dt>
+              <dd class="flex items-baseline">
+                <div class="text-2xl font-semibold text-white"><%= @sales_stats.count || 0 %></div>
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sales by Customer -->
+  <div class="bg-[#181d35] rounded-xl border border-[#2f396a] mb-6">
+    <div class="px-4 py-5 sm:px-6">
+      <h3 class="text-lg leading-6 font-medium text-white">Sales by Customer</h3>
+      <p class="mt-1 max-w-2xl text-sm text-[#8e99cc]">Breakdown of sales by customer.</p>
+    </div>
+    <div class="border-t border-[#2f396a]">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-[#2f396a]">
+          <thead class="bg-[#21284a]">
+            <tr>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Customer</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Total Sales</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Number of Sales</th>
+            </tr>
+          </thead>
+          <tbody class="bg-[#181d35] divide-y divide-[#2f396a]">
+            <%= for customer_sale <- @sales_by_customer do %>
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white"><%= customer_sale.customer_name %></td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-[#8e99cc]">$<%= customer_sale.total_amount %></td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-[#8e99cc]"><%= customer_sale.count %></td>
+              </tr>
+            <% end %>
+            <%= if Enum.empty?(@sales_by_customer) do %>
+              <tr>
+                <td colspan="3" class="px-6 py-4 whitespace-nowrap text-sm text-[#8e99cc] text-center">No sales data found for this period.</td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sales by Vehicle -->
+  <div class="bg-[#181d35] rounded-xl border border-[#2f396a] mb-6">
+    <div class="px-4 py-5 sm:px-6">
+      <h3 class="text-lg leading-6 font-medium text-white">Sales by Vehicle</h3>
+      <p class="mt-1 max-w-2xl text-sm text-[#8e99cc]">Breakdown of sales by vehicle.</p>
+    </div>
+    <div class="border-t border-[#2f396a]">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-[#2f396a]">
+          <thead class="bg-[#21284a]">
+            <tr>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Vehicle</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Total Sales</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Number of Sales</th>
+            </tr>
+          </thead>
+          <tbody class="bg-[#181d35] divide-y divide-[#2f396a]">
+            <%= for vehicle_sale <- @sales_by_vehicle do %>
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white"><%= vehicle_sale.vehicle_info %></td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-[#8e99cc]">$<%= vehicle_sale.total_amount %></td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-[#8e99cc]"><%= vehicle_sale.count %></td>
+              </tr>
+            <% end %>
+            <%= if Enum.empty?(@sales_by_vehicle) do %>
+              <tr>
+                <td colspan="3" class="px-6 py-4 whitespace-nowrap text-sm text-[#8e99cc] text-center">No sales data found for this period.</td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- All Sales -->
+  <div class="bg-[#181d35] rounded-xl border border-[#2f396a] mb-6">
+    <div class="px-4 py-5 sm:px-6">
+      <h3 class="text-lg leading-6 font-medium text-white">All Sales</h3>
+      <p class="mt-1 max-w-2xl text-sm text-[#8e99cc]">Detailed list of all sales in the selected period.</p>
+    </div>
+    <div class="border-t border-[#2f396a]">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-[#2f396a]">
+          <thead class="bg-[#21284a]">
+            <tr>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Date</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Customer</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Vehicle</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Amount</th>
+              <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-white uppercase tracking-wider">Payment Method</th>
+              <th scope="col" class="relative px-6 py-3">
+                <span class="sr-only">View</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="bg-[#181d35] divide-y divide-[#2f396a]">
+            <%= for sale <- @sales_data do %>
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-[#8e99cc]"><%= sale.date %></td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <%= if sale.customer do %>
+                    <div class="text-sm font-medium text-white"><%= sale.customer.first_name %> <%= sale.customer.last_name %></div>
+                  <% else %>
+                    <div class="text-sm text-[#8e99cc]">Walk-in customer</div>
+                  <% end %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <%= if sale.vehicle do %>
+                    <div class="text-sm text-white"><%= sale.vehicle.make %> <%= sale.vehicle.model %></div>
+                    <div class="text-sm text-[#8e99cc]"><%= sale.vehicle.license_plate %></div>
+                  <% else %>
+                    <div class="text-sm text-[#8e99cc]">Not specified</div>
+                  <% end %>
+                </td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-white">$<%= sale.total_amount %></td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-[#8e99cc]"><%= sale.payment_method %></td>
+                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                  <.link navigate={"/sales/#{sale.id}"} class="text-[#607afb] hover:text-white">View</.link>
+                </td>
+              </tr>
+            <% end %>
+            <%= if Enum.empty?(@sales_data) do %>
+              <tr>
+                <td colspan="6" class="px-6 py-4 whitespace-nowrap text-sm text-[#8e99cc] text-center">No sales found for this period.</td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex justify-end space-x-4">
+    <button type="button" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-[#21284a] text-white text-sm font-medium leading-normal">
+      Export to CSV
+    </button>
+    <button type="button" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-[#21284a] text-white text-sm font-medium leading-normal">
+      Print Report
+    </button>
+  </div>
+</div>

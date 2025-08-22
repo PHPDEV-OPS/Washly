@@ -1,0 +1,6 @@
+ii  postgresql                           15+248                         all          object-relational SQL database (supported version)
+ii  postgresql-15                        15.13-0+deb12u1                amd64        The World's Most Advanced Open Source Relational Database
+ii  postgresql-client-15                 15.13-0+deb12u1                amd64        front-end programs for PostgreSQL 15
+ii  postgresql-client-common             248                            all          manager for multiple PostgreSQL client versions
+ii  postgresql-common                    248                            all          PostgreSQL database-cluster manager
+ii  postgresql-contrib                   15+248                         all          additional facilities for PostgreSQL (supported version)

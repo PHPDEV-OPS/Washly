@@ -1,0 +1,47 @@
+{
+  "name": "car-wash-sales",
+  "version": "1.0.0",
+  "description": "Car Wash Sales Tracking Desktop Application",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently \"mix phx.server\" \"electron .\"",
+    "build": "electron-builder",
+    "package": "mix phx.digest && electron-builder"
+  },
+  "author": "NinjaTech AI",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.0"
+  },
+  "dependencies": {
+    "electron-is-dev": "^2.0.0",
+    "electron-log": "^5.1.1",
+    "electron-updater": "^6.2.1"
+  },
+  "build": {
+    "appId": "com.ninjatech.carwashsales",
+    "productName": "Car Wash Sales",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "priv/static/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.business",
+      "target": "dmg"
+    },
+    "win": {
+      "target": "nsis"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Office"
+    }
+  }
+}
